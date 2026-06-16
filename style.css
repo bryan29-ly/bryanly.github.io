@@ -4,8 +4,22 @@
   --muted: #6b7280;
   --accent: #2563eb;
   --border: #e5e7eb;
+  --nav-bg: rgba(255,255,255,0.9);
+  --tag-bg: #eff6ff;
   --max: 760px;
 }
+
+[data-theme="dark"] {
+  --bg: #0f1115;
+  --text: #e6e8eb;
+  --muted: #9aa3af;
+  --accent: #6ea8fe;
+  --border: #262a33;
+  --nav-bg: rgba(15,17,21,0.9);
+  --tag-bg: #1c2433;
+}
+
+body { transition: background 0.2s ease, color 0.2s ease; }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -25,7 +39,7 @@ a:hover { text-decoration: underline; }
 /* NAV */
 .nav {
   position: sticky; top: 0; z-index: 10;
-  background: rgba(255,255,255,0.9);
+  background: var(--nav-bg);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
 }
@@ -38,6 +52,10 @@ a:hover { text-decoration: underline; }
 .nav-links { list-style: none; display: flex; gap: 22px; }
 .nav-links a { color: var(--muted); font-size: 15px; }
 .nav-links a:hover { color: var(--text); text-decoration: none; }
+.theme-toggle {
+  background: none; border: none; cursor: pointer;
+  font-size: 16px; line-height: 1; padding: 2px 4px;
+}
 
 /* LAYOUT */
 .container { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
@@ -76,8 +94,17 @@ p { margin-bottom: 14px; }
 .project p { color: var(--muted); font-size: 15px; margin-bottom: 0; }
 .tag {
   display: inline-block; font-size: 12px; font-weight: 600;
-  color: var(--accent); background: #eff6ff;
+  color: var(--accent); background: var(--tag-bg);
   padding: 2px 8px; border-radius: 20px; margin-left: 6px;
+}
+
+/* Placeholder shown when a project image is missing/broken */
+.project img.img-missing {
+  background:
+    repeating-linear-gradient(45deg, var(--border) 0 10px, transparent 10px 20px),
+    var(--tag-bg);
+  /* hide the broken-image icon / alt text */
+  color: transparent; font-size: 0;
 }
 
 /* NEWS */

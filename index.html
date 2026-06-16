@@ -6,6 +6,15 @@
   <title>Bryan Ly</title>
   <meta name="description" content="Bryan Ly — Advanced Master's student in AI at Télécom Paris, working on AI for science." />
   <link rel="stylesheet" href="style.css" />
+  <script>
+    // Apply saved/system theme before paint to avoid a flash
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var dark = saved ? saved === 'dark'
+                       : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+    })();
+  </script>
 </head>
 <body>
   <header class="nav">
@@ -16,6 +25,10 @@
         <li><a href="#research">Research</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#news">News</a></li>
+        <li>
+          <button id="theme-toggle" class="theme-toggle" type="button"
+                  aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+        </li>
       </ul>
     </nav>
   </header>
@@ -24,7 +37,7 @@
 
     <!-- HERO -->
     <section class="hero">
-      <img class="avatar" src="assets/photo.jpg" alt="Bryan Ly" />
+      <img class="avatar" src="assets/photo.png" alt="Bryan Ly" />
       <h1>Hi, I'm Bryan Ly</h1>
       <p class="lead">Advanced Master's student in Artificial Intelligence at
         <a href="https://www.telecom-paris.fr/" target="_blank" rel="noopener">Télécom Paris</a>.</p>
@@ -81,7 +94,7 @@
       <h2>Projects</h2>
 
       <article class="project">
-        <img src="assets/project-audio.jpg" alt="Audio recommendation tool" />
+        <img src="assets/project-audio.png" alt="Audio recommendation tool" onerror="this.classList.add('img-missing')" />
         <div>
           <h3>Audio Recommendation System</h3>
           <p>A content-based audio recommendation tool, now used in production by professional users.
@@ -90,7 +103,7 @@
       </article>
 
       <article class="project">
-        <img src="assets/project-stflow.jpg" alt="Flow matching for spatial transcriptomics" />
+        <img src="assets/project-stflow.png" alt="Flow matching for spatial transcriptomics" onerror="this.classList.add('img-missing')" />
         <div>
           <h3>Flow Matching for Spatial Transcriptomics <span class="tag">In progress</span></h3>
           <p>Reimplementing STFlow (ICML 2025), a flow-matching generative model that predicts gene expression
@@ -100,7 +113,7 @@
       </article>
 
       <article class="project">
-        <img src="assets/project-segmentation.jpg" alt="Medical image segmentation" />
+        <img src="assets/project-segmentation.png" alt="Medical image segmentation" onerror="this.classList.add('img-missing')" />
         <div>
           <h3>Medical Image Segmentation <span class="tag">1st place</span></h3>
           <p>Ranked 1st on the public leaderboard of the ENS data challenge (S. Mallat's course, Collège de
@@ -110,7 +123,7 @@
       </article>
 
       <article class="project">
-        <img src="assets/project-hackathon.jpg" alt="PyTorch hackathon" />
+        <img src="assets/project-hackathon.png" alt="PyTorch hackathon" onerror="this.classList.add('img-missing')" />
         <div>
           <h3>LLM Pre-training on NVIDIA B300 <span class="tag">1st place</span></h3>
           <p>Won the PyTorch x GPU MODE hackathon. Designed a custom architecture with an FSDP distributed
@@ -141,5 +154,22 @@
     </div>
     <p class="copyright">© 2026 Bryan Ly</p>
   </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      function sync() {
+        btn.textContent = root.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
+      }
+      sync();
+      btn.addEventListener('click', function () {
+        var isDark = root.getAttribute('data-theme') === 'dark';
+        if (isDark) { root.removeAttribute('data-theme'); localStorage.setItem('theme', 'light'); }
+        else { root.setAttribute('data-theme', 'dark'); localStorage.setItem('theme', 'dark'); }
+        sync();
+      });
+    })();
+  </script>
 </body>
 </html>
